@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f4c4a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>ساعت‌کار</title>
+<style>
+:root{--bg:#eef1ee;--ink:#14231f;--mut:#5d6b66;--ac:#0f4c4a;--run:#c2410c;--ln:#d5dcd7}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Tahoma,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:12px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:12px}
+input,select,button{font:inherit;padding:8px;border:1px solid var(--ln);border-radius:8px;background:#fff;color:inherit}
+button{background:var(--ac);color:#fff;border:0;cursor:pointer}
+button.g{background:#fff;color:var(--ink);border:1px solid var(--ln)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:0}
+#t{font:600 44px/1.2 ui-monospace,Menlo,monospace;direction:ltr;text-align:center;margin:4px 0 10px}
+.run #t{color:var(--run)}.run #go{background:var(--run)}
+.d{display:flex;justify-content:space-between;font-weight:700;margin:14px 0 2px}
+.e{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--ln)}.e>span:first-child{flex:1}
+.m{color:var(--mut);font-size:13px}.n{direction:ltr;font-variant-numeric:tabular-nums}
+button.x{background:none;color:var(--mut);padding:2px 8px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px;text-align:center}
+.cg b{font-size:12px;color:var(--mut)}
+.cg button{position:relative;padding:8px 0;background:#f6f8f6;color:var(--ink);border:1px solid transparent}
+.cg .h{color:#b91c1c}.cg .t{border-color:var(--ac);font-weight:700}.cg .s{background:#cfe3df}
+.cg i{position:absolute;bottom:2px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--run)}.cg i.v{background:var(--ac)}
+.past{opacity:.5}
+.cg small{display:block;font-size:10px;opacity:.7;direction:ltr}#cd .h{color:#b91c1c}
+</style></head><body><main>
+<section id="lg" class="card"><h2>ساعت‌کار</h2>
+<div class="row"><input id="un" placeholder="نام کاربری" autocomplete="off"><button id="ok" style="flex:0 0 80px">ورود</button></div>
+<p class="m">بار اول، نام کاربری جدید ساخته می‌شود. رمز لازم نیست.</p></section>
+<div id="ap" hidden>
+<div class="row m" style="justify-content:space-between"><span id="me"></span><span id="st"></span><button class="g" id="out" style="flex:0">خروج</button></div>
+<nav class="row" style="margin-bottom:10px"><button data-tab="1">زمان</button><button class="g" data-tab="2">تقویم و ددلاین</button></nav>
+<div id="nxt" class="m" style="margin-bottom:8px"></div><div id="v1">
+<section class="card"><div id="t">00:00:00</div>
+<div class="row"><select id="pj"></select><button class="g" id="np" style="flex:0 0 auto">+ پروژه</button></div>
+<div class="row" style="margin-top:8px"><input id="tk" placeholder="چه کاری انجام می‌دهی؟"><button id="go" style="flex:0 0 90px">شروع</button></div></section>
+<section class="card"><b id="ft">ثبت دستی</b>
+<div class="row" style="margin-top:6px"><select id="dy"></select><input id="a" dir="ltr" inputmode="numeric" placeholder="شروع 09:00"><input id="b" dir="ltr" inputmode="numeric" placeholder="پایان 17:30"></div>
+<div class="row" style="margin-top:6px"><label class="m"><input type="checkbox" id="nd" style="flex:none"> پایان در روز بعد</label><button id="add">افزودن</button><button class="g" id="cx" hidden>انصراف</button></div>
+<div id="msg" class="m" role="status"></div></section>
+<section class="card"><div class="row" style="justify-content:space-between"><button class="g" id="pv" style="flex:0 0 auto">هفته قبل</button><b id="wk" style="text-align:center"></b><button class="g" id="nx" style="flex:0 0 auto">هفته بعد</button></div>
+<div class="d"><span>جمع هفته</span><span class="n" id="tot"></span></div><div id="list"></div></section></div>
+<div id="v2" hidden>
+<section class="card"><div class="row" style="justify-content:space-between"><button class="g" id="cp" style="flex:0 0 auto" aria-label="ماه قبل">›</button><b id="cm" style="text-align:center"></b><button class="g" id="cn" style="flex:0 0 auto" aria-label="ماه بعد">‹</button></div>
+<div id="cg" class="cg"></div><div id="cd" style="margin-top:10px"></div></section>
+<section class="card"><b id="eft">رویداد / ددلاین جدید</b>
+<div class="row" style="margin-top:6px"><input id="et" placeholder="عنوان"><input id="edt" dir="ltr" inputmode="numeric" placeholder="1405/09/25"></div>
+<div class="row" style="margin-top:6px"><select id="ek"><option value="1">ددلاین</option><option value="0">رویداد</option></select><button id="eadd">افزودن</button><button class="g" id="ecx" hidden>انصراف</button></div>
+<div id="emsg" class="m" role="status"></div></section>
+<section class="card"><b>ددلاین‌ها و رویدادها</b><div id="el"></div></section>
+</div>
+</div></main>
+<script>
+// Pages و Worker دو آدرس جدا دارند: آدرس Worker را اینجا بگذارید
+const API='https://timetrack-api.YOUR-SUBDOMAIN.workers.dev';
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=o=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',o);            // تقویم شمسی
+const fd=F({weekday:'long',day:'numeric',month:'long'}),fy=F({day:'numeric',month:'long',year:'numeric'});
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};   // ۲۴ ساعته
+const dur=ms=>{ms=Math.max(0,ms/1000|0);return pad(ms/3600|0)+':'+pad(ms/60%60|0)+':'+pad(ms%60)};
+const T={projects:'p',entries:'e',events:'v'};
+let S,wk=0,busy=0,tm;
+const save=()=>{try{localStorage.setItem('tt:'+S.user,JSON.stringify(S));localStorage.setItem('tt:last',S.user)}catch(e){}};
+const runs=()=>Object.values(S.e).filter(x=>x.e==null&&!x.del),run=()=>runs().sort((a,b)=>b.s-a.s)[0];
+let ed=null;  // شناسه‌ی ردیفی که در حال ویرایش است
+const en=s=>s.replace(/[۰-۹٠-٩]/g,c=>'۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩'.indexOf(c)%10);
+const dirty=t=>Object.values(S[t]).filter(x=>x._d);
+const ws=o=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+1)%7+o*7);return d}; // شروع هفته: شنبه
+const msg=t=>{$('#msg').textContent=t;setTimeout(()=>$('#msg').textContent='',3000)};
+
+// هر تغییر فوراً روی دستگاه ذخیره می‌شود (با علامت _d = هنوز به سرور نرسیده)
+function put(t,r){r.u=Math.max(Date.now(),(r.u||0)+1);r._d=1;S[t][r.id]=r;save();render();clearTimeout(tm);tm=setTimeout(sync,400)}
+function stop(){runs().forEach(c=>{c.e=Date.now();put('e',c)})}
+function start(){stop();put('e',{id:crypto.randomUUID(),pid:$('#pj').value,task:$('#tk').value.trim(),s:Date.now(),e:null,del:0});$('#tk').value=''}
+function manual(){
+  const [h1,m1]=en($('#a').value).split(':').map(Number),[h2,m2]=en($('#b').value).split(':').map(Number),d=+$('#dy').value;
+  const r=ed&&S.e[ed],keep=r&&r.e==null&&!$('#b').value.trim();   // ردیف در حال اجرا با پایان خالی، همچنان در حال اجرا می‌ماند
+  const at=(h,m,k)=>{const x=new Date(d);if(k)x.setDate(x.getDate()+1);return x.setHours(h,m,0,0)};
+  const s=at(h1,m1),e=keep?null:at(h2,m2,$('#nd').checked);
+  if(!(s>=0)||(e!==null&&!(e>s)))return msg('ساعت را مثل 09:00 وارد کنید؛ پایان باید بعد از شروع باشد');
+  const f={pid:$('#pj').value,task:$('#tk').value.trim(),s,e};
+  if(r){Object.assign(r,f);put('e',r)}else put('e',{id:crypto.randomUUID(),...f,del:0});
+  cancel();
+}
+function cancel(){ed=null;$('#a').value=$('#b').value=$('#tk').value='';$('#nd').checked=false;$('#cx').hidden=true;$('#add').textContent='افزودن';$('#ft').textContent='ثبت دستی'}
+function edit(id){
+  const r=S.e[id],d=new Date(r.s);d.setHours(0,0,0,0);ed=id;
+  $('#dy').value=d.getTime();$('#a').value=hm(r.s);$('#b').value=r.e?hm(r.e):'';
+  $('#nd').checked=!!r.e&&new Date(r.e).toDateString()!=new Date(r.s).toDateString();
+  $('#pj').value=r.pid||'';$('#tk').value=r.task||'';
+  $('#cx').hidden=false;$('#add').textContent='ذخیره';$('#ft').textContent='ویرایش ردیف (پروژه و کار را بالا تغییر دهید)';scrollTo(0,0);
+}
+
+async function sync(){
+  if(busy||!S||!navigator.onLine)return;busy=1;
+  try{for(let i=0;i<30;i++){
+    const out={user:S.user,since:S.cur},sent={};
+    for(const k in T){sent[k]=dirty(T[k]).slice(0,15);out[k]=sent[k].map(r=>({...r,_d:undefined}))}
+    const r=await fetch(API+'/api/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(out)});
+    if(!r.ok)throw 0;
+    const j=await r.json();if(!j.cur||j.cur.events==null)throw 0;   // Worker قدیمی: چیزی را «ارسال‌شده» حساب نکن
+    for(const k in T){
+      sent[k].forEach((x,n)=>{if(x.u===out[k][n].u)delete x._d});      // اگر در این بین ویرایش نشده، تمیز است
+      for(const x of j[k]){const l=S[T[k]][x.id];if(!l||!l._d||x.u>l.u)S[T[k]][x.id]=x}
+      S.cur[k]=j.cur[k];
+    }
+    S.ls=Date.now();save();
+    if(!(j.more||Object.values(sent).some(a=>a.length==15)))break;
+  }}catch(e){}finally{busy=0;render()}
+}
+
+function render(){
+  if(!S)return;
+  const c=run(),w=ws(wk),days=[...Array(7)].map((_,i)=>{const d=new Date(w);d.setDate(w.getDate()+i);return d}),end=new Date(w).setDate(w.getDate()+7);
+  document.body.classList.toggle('run',!!c);$('#go').textContent=c?'توقف':'شروع';
+  const P=Object.values(S.p).filter(x=>!x.del),pv=$('#pj').value,dv=$('#dy').value;
+  $('#pj').innerHTML=P.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')||'<option value="">بدون پروژه</option>';
+  $('#pj').value=pv;if(!$('#pj').value)$('#pj').selectedIndex=0;
+  const D3=[-7,0,7].flatMap(o=>days.map(d=>{const x=new Date(d);x.setDate(x.getDate()+o);return x}));   // هفته‌ی قبل، جاری، بعد
+  $('#dy').innerHTML=D3.map(d=>`<option value="${d.getTime()}">${fd.format(d)}</option>`).join('');
+  $('#dy').value=dv||new Date().setHours(0,0,0,0);if(!$('#dy').value)$('#dy').selectedIndex=0;
+  const E=Object.values(S.e).filter(x=>!x.del&&x.s>=w&&x.s<end).sort((a,b)=>a.s-b.s),now=Date.now(),len=x=>(x.e??now)-x.s;
+  let tot=0,h='';
+  for(const d of days){
+    const a=d.getTime(),b=new Date(d).setDate(d.getDate()+1),L=E.filter(x=>x.s>=a&&x.s<b),s=L.reduce((q,x)=>q+len(x),0);tot+=s;
+    h+=`<div class="d"><span>${fd.format(d)}</span><span class="n">${dur(s)}</span></div>`+
+      (L.map(x=>`<div class="e"><span>${esc(S.p[x.pid]?.name||'—')} <b>${esc(x.task)}</b><br><small class="m n">${hm(x.s)}–${x.e?hm(x.e):'…'}</small></span><span class="n"${x.e==null?` data-s="${x.s}"`:''}>${dur(len(x))}</span><button class="x" data-ed="${x.id}" aria-label="ویرایش">✎</button><button class="x" data-x="${x.id}" aria-label="حذف">✕</button></div>`).join('')||'<div class="m">—</div>');
+  }
+  $('#wk').textContent=fy.format(w)+' تا '+fy.format(days[6]);$('#tot').textContent=dur(tot);$('#list').innerHTML=h;
+  const q=P.length*0+Object.values(S.p).concat(Object.values(S.e),Object.values(S.v)).filter(x=>x._d).length;
+  rc();$('#st').textContent=!navigator.onLine?`آفلاین · ${q} در انتظار`:q?`در انتظار همگام‌سازی (${q})`:'همگام ✓'+(S.ls?' '+hm(S.ls):'');
+}
+// نمایش زمان همیشه از روی زمان شروع محاسبه می‌شود؛ پس توقف مرورگر چیزی را خراب نمی‌کند
+function tick(){if(!S)return;const c=run(),n=Date.now();$('#t').textContent=c?dur(n-c.s):'00:00:00';document.querySelectorAll('[data-s]').forEach(e=>e.textContent=dur(n-e.dataset.s))}
+
+/* ---- تقویم، رویداد و ددلاین (همه آفلاین) ---- */
+let HJ={},CAL=null,cy,cm,sel,ee=null;
+const MN='فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' ');
+const jp=d=>{const p={};new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d).forEach(x=>p[x.type]=x.value);return[+p.year,+p.month,+p.day]};
+const jo=(y,m,d)=>(y*12+m)*32+d;
+function j2g(y,m,d){   // شمسی→میلادی با خودِ تقویم مرورگر: حدس اولیه، بعد تنظیم روز به روز
+  if(!(m>=1&&m<=12&&d>=1&&d<=31))return null;
+  const g=new Date(y+621,2,21+(m<7?(m-1)*31:186+(m-7)*30)+d-1),t=jo(y,m,d);
+  for(let i=0;i<12;i++){const k=jo(...jp(g));if(k==t)return g;g.setDate(g.getDate()+(k<t?1:-1))}return null}
+const pj=s=>{const a=en(s.trim()).split(/[\/\-.]/).map(Number);return a.length==3&&a.every(x=>x>0)?j2g(...a):null};
+const js=d=>{const[y,m,x]=jp(d);return y+'/'+pad(m)+'/'+pad(x)};
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),pd=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)};
+const td=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const fa=n=>n.toLocaleString('fa-IR',{useGrouping:false}),rem=s=>Math.round((pd(s)-td())/864e5);
+const rt=n=>n==0?'امروز':n==1?'فردا':n>0?fa(n)+' روز مانده':fa(-n)+' روز گذشته';
+const HN='محرم صفر ربیع‌الاول ربیع‌الثانی جمادی‌الاول جمادی‌الثانی رجب شعبان رمضان شوال ذی‌القعده ذی‌الحجه'.split(' ');
+const GF=new Intl.DateTimeFormat('fa-IR-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'});
+// ۱۴۰۵: طول ماه‌ها و روز قمری از جدول واقعی time.ir؛ سال‌های دیگر: محاسبه با مرورگر
+const mst=(y,m)=>{if(CAL&&y==1405){const g=pd(CAL.g0);g.setDate(g.getDate()+CAL.L.slice(0,m-1).reduce((a,b)=>a+b,0));return g}return j2g(y,m,1)};
+const hinfo=g=>CAL&&CAL.hh[Math.round((g-CAL.t0)/864e5)]||null;
+const hol=d=>HJ[js(d)],emsg=t=>{$('#emsg').textContent=t;setTimeout(()=>$('#emsg').textContent='',3000)};
+const row=x=>`<div class="e${rem(x.d)<0||x.done?' past':''}">${x.k==1?`<input type="checkbox" style="flex:none" data-dn="${x.id}"${x.done?' checked':''}>`:''}<span><b>${esc(x.title)}</b><br><small class="m">${x.k?'ددلاین':'رویداد'} · ${fy.format(pd(x.d))} · ${rt(rem(x.d))}</small></span><button class="x" data-ee="${x.id}" aria-label="ویرایش">✎</button><button class="x" data-ex="${x.id}" aria-label="حذف">✕</button></div>`;
+function rc(){
+  if(!S||!cy)return;
+  const A=Object.values(S.v).filter(x=>!x.del).sort((a,b)=>(rem(a.d)<0)-(rem(b.d)<0)||(a.d<b.d?-1:1)),ev={};
+  A.forEach(x=>(ev[x.d]=ev[x.d]||[]).push(x));
+  const N=A.find(x=>x.k==1&&!x.done&&rem(x.d)>=0);
+  $('#nxt').textContent=N?`نزدیک‌ترین ددلاین: ${N.title} — ${rt(rem(N.d))}`:'';
+  const f=mst(cy,cm);if(!f)return;
+  const len=CAL&&cy==1405?CAL.L[cm-1]:Math.round((mst(cm==12?cy+1:cy,cm==12?1:cm+1)-f)/864e5);if(!len)return;
+  const off=(f.getDay()+1)%7,tdy=iso(td());
+  let h='ش ی د س چ پ ج'.split(' ').map(x=>`<b>${x}</b>`).join('')+'<span></span>'.repeat(off);
+  for(let i=1;i<=len;i++){
+    const g=new Date(f);g.setDate(f.getDate()+i-1);const k=iso(g),L=ev[k]||[],hl=(hol(g)||[]).some(x=>x[1])||(off+i-1)%7==6,hi=hinfo(g);
+    h+=`<button data-c="${k}" class="${hl?'h ':''}${k==tdy?'t ':''}${k==sel?'s':''}">${fa(i)}<small>${fa(g.getDate())}·${hi?fa(hi[0]):''}</small>${L.length?`<i class="${L.some(x=>x.k==1&&!x.done)?'':'v'}"></i>`:''}</button>`}
+  $('#cm').textContent=MN[cm-1]+' '+fa(cy);$('#cg').innerHTML=h;
+  const sd=pd(sel),H=hol(sd)||[],hi=hinfo(sd);
+  $('#cd').innerHTML=`<b>${fy.format(sd)}</b> <span class="m">${rt(rem(sel))}</span><div class="m">${GF.format(sd)}${hi?' · '+fa(hi[2])+' '+HN[hi[1]-1]+' '+fa(hi[0]):''}</div>`+
+    H.map(x=>`<div class="${x[1]?'h':'m'}">${x[1]?'تعطیل · ':''}${esc(x[0])}</div>`).join('')+(ev[sel]||[]).map(row).join('');
+  $('#el').innerHTML=A.slice(0,60).map(row).join('')||'<div class="m">—</div>';
+}
+const mv=o=>{cm+=o;if(cm<1){cm=12;cy--}if(cm>12){cm=1;cy++}rc()};
+function evsave(){
+  const t=$('#et').value.trim(),g=pj($('#edt').value);
+  if(!t||!g)return emsg('عنوان و تاریخ شمسی را مثل 1405/09/25 وارد کنید');
+  const r=ee&&S.v[ee],f={title:t,d:iso(g),k:+$('#ek').value};
+  if(r){Object.assign(r,f);put('v',r)}else put('v',{id:crypto.randomUUID(),...f,done:0,del:0});
+  ecancel();
+}
+function ecancel(){ee=null;$('#et').value='';$('#ecx').hidden=true;$('#eadd').textContent='افزودن';$('#eft').textContent='رویداد / ددلاین جدید'}
+function evclick(e){
+  const t=e.target.dataset,r=S.v[t.dn||t.ee||t.ex];if(!r)return;
+  if(t.dn){r.done=e.target.checked?1:0;put('v',r)}
+  else if(t.ee){ee=r.id;$('#et').value=r.title;$('#edt').value=js(pd(r.d));$('#ek').value=r.k;$('#ecx').hidden=false;$('#eadd').textContent='ذخیره';$('#eft').textContent='ویرایش';$('#eft').scrollIntoView()}
+  else if(confirm('حذف شود؟')){if(ee===r.id)ecancel();r.del=1;put('v',r)}
+}
+$('#cg').onclick=e=>{const k=e.target.dataset.c;if(k){sel=k;if(!ee)$('#edt').value=js(pd(k));rc()}};
+$('#cd').onclick=$('#el').onclick=evclick;
+$('#cp').onclick=()=>mv(-1);$('#cn').onclick=()=>mv(1);$('#eadd').onclick=evsave;$('#ecx').onclick=ecancel;
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+  $('#v1').hidden=b.dataset.tab!='1';$('#v2').hidden=b.dataset.tab!='2';
+  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('g',x!==b));rc()});
+fetch('cal1405.json').then(r=>r.json()).then(j=>{let y=j.h0[0],m=j.h0[1];
+  j.hh=j.hd.map((d,i)=>{if(i&&d==1&&++m>12){m=1;y++}return[d,m,y]});j.t0=pd(j.g0).getTime();CAL=j;HJ=j.ev;rc()}).catch(()=>{});   // از کش سرویس‌ورکر هم می‌آید
+function enter(u){
+  S=null;try{S=JSON.parse(localStorage.getItem('tt:'+u))}catch(e){}
+  S=S||{user:u,p:{},e:{},v:{},cur:{projects:0,entries:0,events:0}};S.v=S.v||{};S.cur.events=S.cur.events||0;save();
+  [cy,cm]=jp(new Date());sel=iso(td());$('#lg').hidden=true;$('#ap').hidden=false;$('#me').textContent=u;render();tick();sync();
+}
+$('#ok').onclick=()=>{const u=$('#un').value.trim().toLowerCase();if(u)enter(u)};
+$('#un').onkeydown=e=>{if(e.key==='Enter')$('#ok').click()};
+$('#out').onclick=()=>{localStorage.removeItem('tt:last');location.reload()};
+$('#go').onclick=()=>run()?stop():start();
+$('#add').onclick=manual;$('#cx').onclick=cancel;
+$('#np').onclick=()=>{const n=(prompt('نام پروژه')||'').trim();if(n){const id=crypto.randomUUID();put('p',{id,name:n,del:0});$('#pj').value=id}};
+$('#list').onclick=e=>{const t=e.target.dataset,id=t.x||t.ed;if(!id)return;if(t.ed)return edit(id);
+  if(confirm('این ردیف حذف شود؟')){const r=S.e[id];if(ed===id)cancel();r.del=1;put('e',r)}};
+$('#pv').onclick=()=>{wk--;render()};$('#nx').onclick=()=>{wk++;render()};
+setInterval(tick,1e3);setInterval(sync,3e4);
+addEventListener('online',sync);addEventListener('offline',render);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();tick();sync()}});
+navigator.serviceWorker?.register('sw.js');navigator.storage?.persist?.();
+const last=localStorage.getItem('tt:last');if(last)enter(last);
+</script></body></html>
