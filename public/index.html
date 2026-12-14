@@ -55,7 +55,7 @@ button.x{background:none;color:var(--mut);padding:2px 8px}
 </div></main>
 <script>
 // Pages و Worker دو آدرس جدا دارند: آدرس Worker را اینجا بگذارید
-const API='https://timetrack-api.YOUR-SUBDOMAIN.workers.dev';
+const API='__API_URL__';
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const F=o=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',o);            // تقویم شمسی
