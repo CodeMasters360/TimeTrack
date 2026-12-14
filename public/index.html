@@ -193,7 +193,7 @@ function evclick(e){
   else if(t.ee){ee=r.id;$('#et').value=r.title;$('#edt').value=js(pd(r.d));$('#ek').value=r.k;$('#ecx').hidden=false;$('#eadd').textContent='ذخیره';$('#eft').textContent='ویرایش';$('#eft').scrollIntoView()}
   else if(confirm('حذف شود؟')){if(ee===r.id)ecancel();r.del=1;put('v',r)}
 }
-$('#cg').onclick=e=>{const k=e.target.dataset.c;if(k){sel=k;if(!ee)$('#edt').value=js(pd(k));rc()}};
+$('#cg').onclick=e=>{const k=e.target.closest('[data-c]')?.dataset.c;if(k){sel=k;if(!ee)$('#edt').value=js(pd(k));rc()}};
 $('#cd').onclick=$('#el').onclick=evclick;
 $('#cp').onclick=()=>mv(-1);$('#cn').onclick=()=>mv(1);$('#eadd').onclick=evsave;$('#ecx').onclick=ecancel;
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
